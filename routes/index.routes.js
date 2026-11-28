@@ -10,6 +10,11 @@ import { createFeedback, getAllFeedback, getFeedbackById, updateFeedback, delete
 import { createTermsOfUse, deleteTermsOfUse, getAllTermsOfUse, getTermsOfUseById, updateTermsOfUse } from "../controller/termsOfUse.controller.js";
 import { subscribeUser, getUserSubscription, cancelSubscription, getAllSubscriptions, createPaymentIntent } from "../controller/subscription.controller.js";
 import { createPlan, getAllPlans, getPlanById, updatePlan, deletePlan } from "../controller/plan.controller.js";
+import { createHighlightCategory, getAllHighlightCategories, getHighlightCategoryById, updateHighlightCategory, deleteHighlightCategory } from "../controller/highlightCategory.controller.js";
+import { createHighlightIcon, getIconsByhighlightCategoryId, getHighlightIconById, deleteHighlightIcon, getAllHighlightIcons, updateHighlightIcon } from "../controller/highlightIcon.controller.js";
+import { createCollectionCategory, deleteCollectionCategory, getAllCollectionCategories, getCollectionCategoryById, updateCollectionCategory } from "../controller/collectionCategory.controller.js";
+import { getWishlistHighlightStickers, toggleWishlistHighlightSticker } from "../controller/wishlistHighlightSticker.controller.js";
+import { createCollectionTemplate, getAllCollectionTemplates, getTemplatesByCollectionCategoryId, getCollectionTemplateById, updateCollectionTemplate, deleteCollectionTemplate } from "../controller/collectionTemplate.controller.js";
 
 const router = express.Router();
 
@@ -37,6 +42,49 @@ router.get("/getAllPlans", getAllPlans);
 router.get("/getPlanById/:id", getPlanById);
 router.put("/updatePlan/:id", UserAuth, adminAuth, updatePlan);
 router.delete("/deletePlan/:id", UserAuth, adminAuth, deletePlan);
+
+// --- Highlight Category Routes ---
+router.post("/createHighlightCategory", UserAuth, adminAuth, createHighlightCategory);
+router.get("/getAllHighlightCategories", getAllHighlightCategories);
+router.get("/getHighlightCategoryById/:id", getHighlightCategoryById);
+router.put("/updateHighlightCategory/:id", UserAuth, adminAuth, updateHighlightCategory);
+router.delete("/deleteHighlightCategory/:id", UserAuth, adminAuth, deleteHighlightCategory);
+
+// --- Highlight Icon Routes ---
+router.post("/createHighlightIcon", UserAuth, adminAuth, upload.single("iconImage"), createHighlightIcon);
+router.get("/getAllHighlightIcons", getAllHighlightIcons);
+router.get("/getIconsByhighlightCategoryId/:highlightCategoryId", getIconsByhighlightCategoryId);
+router.get("/getHighlightIconById/:id", getHighlightIconById);
+router.put("/updateHighlightIcon/:id", UserAuth, adminAuth, upload.single("iconImage"), updateHighlightIcon);
+router.delete("/deleteHighlightIcon/:id", UserAuth, adminAuth, deleteHighlightIcon);
+
+
+// --- Collection Category Routes ---
+router.post("/createCollectionCategory", UserAuth, adminAuth, createCollectionCategory);
+router.get("/getAllCollectionCategories", getAllCollectionCategories);
+router.get("/getCollectionCategoryById/:id", getCollectionCategoryById);
+router.put("/updateCollectionCategory/:id", UserAuth, adminAuth, updateCollectionCategory);
+router.delete("/deleteCollectionCategory/:id", UserAuth, adminAuth, deleteCollectionCategory);
+
+// Multer config for Template multiple files upload
+const uploadTemplateFiles = upload.fields([
+  { name: "showimage", maxCount: 1 },
+  { name: "editableimage", maxCount: 1 },
+  { name: "jsonFile", maxCount: 1 },
+  { name: "fontFile", maxCount: 1 }
+]);
+
+// --- Collection Template Routes ---
+router.post("/createCollectionTemplate", UserAuth, adminAuth, uploadTemplateFiles, createCollectionTemplate);
+router.get("/getAllCollectionTemplates", getAllCollectionTemplates);
+router.get("/getTemplatesByCollectionCategoryId/:collectionCategoryId", getTemplatesByCollectionCategoryId);
+router.get("/getCollectionTemplateById/:id", getCollectionTemplateById);
+router.put("/updateCollectionTemplate/:id", UserAuth, adminAuth, uploadTemplateFiles, updateCollectionTemplate);
+router.delete("/deleteCollectionTemplate/:id", UserAuth, adminAuth, deleteCollectionTemplate);
+
+// --- Wishlist Highlight Sticker Routes ---
+router.post("/toggleWishlistHighlightSticker", UserAuth, toggleWishlistHighlightSticker);
+router.get("/getWishlistHighlightStickers", UserAuth, getWishlistHighlightStickers);
 
 // --- User Subscription  Routes ---
 router.post("/createPaymentIntent", UserAuth, createPaymentIntent);

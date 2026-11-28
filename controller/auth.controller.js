@@ -8,7 +8,7 @@ import { sendErrorResponse, sendNotFoundResponse, sendSuccessResponse } from '..
 
 export class AuthController {
   static JWT_SECRET = process.env.JWT_SECRET || "your_jwt_secret";
-  static otpMap = new Map(); // For temporary registration data
+  static otpMap = new Map();
 
   // Helper to generate token
   static generateToken(user) {
@@ -55,7 +55,7 @@ export class AuthController {
         AuthController.otpMap.set(email, {
           otp,
           expiry: otpExpiry,
-          role: role || "user" // Default role is user
+          role: role || "user"
         });
       }
 
